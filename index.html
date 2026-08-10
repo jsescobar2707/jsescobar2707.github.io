@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jordan Escobar — Analista de Datos</title>
+<meta name="description" content="Jordan Escobar · Analista de Datos especializado en SQL Server, Power BI y automatización de datos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0E13;
+    --bg-panel:#12161F;
+    --bg-panel-raised:#171C27;
+    --line:#232938;
+    --text:#E9ECF1;
+    --text-dim:#8A93A6;
+    --text-faint:#5A6478;
+    --teal:#2DD9C4;
+    --amber:#FFB238;
+    --teal-dim: rgba(45,217,196,0.12);
+    --amber-dim: rgba(255,178,56,0.12);
+    --radius:10px;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{ color:inherit; }
+  img{ max-width:100%; display:block; }
+
+  ::selection{ background:var(--teal); color:#04120F; }
+
+  :focus-visible{
+    outline:2px solid var(--teal);
+    outline-offset:3px;
+  }
+
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(11,14,19,0.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 28px;
+    max-width:1080px; margin:0 auto;
+  }
+  .nav-mark{
+    font-family:var(--mono); font-size:14px; font-weight:600;
+    color:var(--text); text-decoration:none;
+    letter-spacing:0.02em;
+  }
+  .nav-mark span{ color:var(--teal); }
+  .nav-links{
+    display:flex; gap:28px; list-style:none; margin:0; padding:0;
+  }
+  .nav-links a{
+    text-decoration:none; font-size:13px; color:var(--text-dim);
+    font-family:var(--mono); letter-spacing:0.03em;
+    transition:color .2s ease;
+  }
+  .nav-links a:hover{ color:var(--teal); }
+  .nav-toggle{ display:none; }
+
+  @media (max-width:640px){
+    .nav-links{ display:none; }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:88px 0 56px;
+    border-bottom:1px solid var(--line);
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:64px 64px;
+    opacity:0.35;
+    mask-image:radial-gradient(ellipse 70% 60% at 50% 0%, black 10%, transparent 75%);
+    pointer-events:none;
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--teal);
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:22px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:7px; height:7px; border-radius:50%;
+    background:var(--teal);
+    box-shadow:0 0 0 4px var(--teal-dim);
+  }
+  .hero h1{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(2.4rem, 5.4vw, 4rem);
+    line-height:1.05;
+    letter-spacing:-0.01em;
+    margin:0 0 18px;
+    max-width:820px;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--teal);
+  }
+  .hero p.lead{
+    font-size:17px;
+    color:var(--text-dim);
+    max-width:600px;
+    margin:0 0 34px;
+  }
+  .hero-cta{
+    display:flex; flex-wrap:wrap; gap:12px;
+    margin-bottom:56px;
+  }
+  .btn{
+    font-family:var(--mono);
+    font-size:13px;
+    padding:12px 20px;
+    border-radius:8px;
+    text-decoration:none;
+    display:inline-flex; align-items:center; gap:8px;
+    transition:transform .15s ease, background .2s ease, border-color .2s ease;
+    border:1px solid var(--line);
+  }
+  .btn:hover{ transform:translateY(-2px); }
+  .btn-primary{
+    background:var(--teal);
+    color:#04120F;
+    border-color:var(--teal);
+    font-weight:600;
+  }
+  .btn-primary:hover{ background:#3EE7D2; }
+  .btn-ghost{
+    background:transparent;
+    color:var(--text);
+  }
+  .btn-ghost:hover{ border-color:var(--teal); color:var(--teal); }
+
+  /* scoreboard */
+  .scoreboard{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    background:var(--bg-panel);
+  }
+  .stat{
+    padding:22px 20px;
+    border-right:1px solid var(--line);
+  }
+  .stat:last-child{ border-right:none; }
+  .stat-value{
+    font-family:var(--mono);
+    font-size:clamp(1.5rem, 3vw, 2.1rem);
+    font-weight:600;
+    color:var(--amber);
+    line-height:1;
+    margin-bottom:8px;
+  }
+  .stat-label{
+    font-size:11.5px;
+    color:var(--text-faint);
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+  }
+  @media (max-width:640px){
+    .scoreboard{ grid-template-columns:repeat(2,1fr); }
+    .stat:nth-child(2){ border-right:none; }
+  }
+
+  /* ---------- SECTION SCAFFOLD ---------- */
+  section{ padding:72px 0; border-bottom:1px solid var(--line); }
+  .section-head{
+    display:flex; align-items:baseline; gap:14px;
+    margin-bottom:38px;
+  }
+  .section-num{
+    font-family:var(--mono);
+    color:var(--text-faint);
+    font-size:13px;
+  }
+  .section-head h2{
+    font-family:var(--display);
+    font-size:1.7rem;
+    font-weight:600;
+    margin:0;
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:48px;
+  }
+  .about-grid p{ color:var(--text-dim); font-size:15.5px; margin:0 0 16px; }
+  .about-grid p strong{ color:var(--text); font-weight:600; }
+  .facts{ display:flex; flex-direction:column; gap:0; }
+  .fact{
+    display:flex; justify-content:space-between;
+    padding:13px 0;
+    border-bottom:1px solid var(--line);
+    font-size:14px;
+  }
+  .fact:first-child{ border-top:1px solid var(--line); }
+  .fact-k{ color:var(--text-faint); font-family:var(--mono); font-size:12.5px; }
+  .fact-v{ color:var(--text); text-align:right; }
+  @media (max-width:760px){ .about-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- EXPERIENCE ---------- */
+  .timeline{ position:relative; }
+  .role{
+    display:grid;
+    grid-template-columns:150px 1fr;
+    gap:28px;
+    padding:26px 0;
+    border-top:1px solid var(--line);
+  }
+  .role:last-child{ padding-bottom:0; }
+  .role-period{
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--text-faint);
+    padding-top:2px;
+  }
+  .role-title{
+    font-family:var(--display);
+    font-size:17px;
+    font-weight:600;
+    margin:0 0 4px;
+  }
+  .role-org{ color:var(--teal); font-size:13.5px; margin:0 0 14px; }
+  .role ul{ margin:0; padding-left:18px; color:var(--text-dim); font-size:14.5px; }
+  .role li{ margin-bottom:7px; }
+  @media (max-width:640px){
+    .role{ grid-template-columns:1fr; gap:8px; }
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .projects-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:18px;
+  }
+  @media (max-width:760px){ .projects-grid{ grid-template-columns:1fr; } }
+  .card{
+    background:var(--bg-panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:24px;
+    display:flex;
+    flex-direction:column;
+    transition:border-color .2s ease, transform .2s ease;
+  }
+  .card:hover{ border-color:var(--teal); transform:translateY(-3px); }
+  .card-tag{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--amber);
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    margin-bottom:12px;
+  }
+  .card h3{
+    font-family:var(--display);
+    font-size:17px;
+    margin:0 0 10px;
+  }
+  .card p{
+    color:var(--text-dim);
+    font-size:14px;
+    margin:0 0 18px;
+    flex-grow:1;
+  }
+  .card-stack{
+    display:flex; flex-wrap:wrap; gap:6px;
+    margin-bottom:18px;
+  }
+  .chip{
+    font-family:var(--mono);
+    font-size:11px;
+    padding:4px 9px;
+    border-radius:5px;
+    background:var(--teal-dim);
+    color:var(--teal);
+    border:1px solid transparent;
+  }
+  .card-link{
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--text);
+    text-decoration:none;
+    display:inline-flex; align-items:center; gap:6px;
+    border-top:1px solid var(--line);
+    padding-top:14px;
+  }
+  .card-link:hover{ color:var(--teal); }
+  .card-link .arrow{ transition:transform .2s ease; }
+  .card-link:hover .arrow{ transform:translateX(3px); }
+  .card.featured{
+    grid-column:1 / -1;
+    background:linear-gradient(135deg, var(--bg-panel-raised), var(--bg-panel));
+    border-color:#2A3244;
+  }
+  .card.featured .card-tag{ color:var(--teal); }
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:0 40px;
+  }
+  @media (max-width:640px){ .skills-grid{ grid-template-columns:1fr; } }
+  .skill-group{ padding:20px 0; border-top:1px solid var(--line); }
+  .skill-group h4{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--text-faint);
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    margin:0 0 12px;
+  }
+  .skill-tags{ display:flex; flex-wrap:wrap; gap:8px; }
+  .skill-tags span{
+    font-size:13.5px;
+    padding:6px 12px;
+    border-radius:20px;
+    border:1px solid var(--line);
+    color:var(--text-dim);
+  }
+
+  /* ---------- CERTIFICATIONS ---------- */
+  .cert-cols{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+  }
+  @media (max-width:760px){ .cert-cols{ grid-template-columns:1fr; } }
+  .cert-col h4{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    margin:0 0 16px;
+  }
+  .cert-col.done h4{ color:var(--teal); }
+  .cert-col.progress h4{ color:var(--amber); }
+  .cert-col.roadmap h4{ color:var(--text-faint); }
+  .cert-col ul{ list-style:none; margin:0; padding:0; }
+  .cert-col li{
+    font-size:14px; color:var(--text-dim);
+    padding:9px 0; border-top:1px solid var(--line);
+  }
+  .cert-col li:last-child{ padding-bottom:0; }
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  .contact{ border-bottom:none; padding-bottom:56px; }
+  .contact-panel{
+    background:var(--bg-panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:44px;
+    text-align:center;
+  }
+  .contact-panel h2{
+    font-family:var(--display);
+    font-size:2rem;
+    margin:0 0 14px;
+  }
+  .contact-panel p{
+    color:var(--text-dim);
+    max-width:460px;
+    margin:0 auto 28px;
+  }
+  .contact-links{
+    display:flex; justify-content:center; gap:14px; flex-wrap:wrap;
+  }
+  footer{
+    text-align:center;
+    padding:28px 0 40px;
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--text-faint);
+  }
+
+  /* reveal animation */
+  .reveal{
+    opacity:0; transform:translateY(14px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity:1; transform:none; transition:none; }
+    html{ scroll-behavior:auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-mark">jordan<span>@</span>escobar</a>
+    <ul class="nav-links">
+      <li><a href="#about">perfil</a></li>
+      <li><a href="#experience">experiencia</a></li>
+      <li><a href="#projects">proyectos</a></li>
+      <li><a href="#skills">stack</a></li>
+      <li><a href="#certs">certificaciones</a></li>
+      <li><a href="#contact">contacto</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" style="border-bottom:1px solid var(--line); padding-top:88px;">
+    <div class="wrap">
+      <p class="eyebrow">Disponible para nuevas oportunidades · Lima, Perú</p>
+      <h1>Convierto datos operativos dispersos en <em>decisiones medibles</em>.</h1>
+      <p class="lead">Analista de Datos con foco en SQL Server, Power BI y automatización. Construyo el dashboard, encuentro el patrón que nadie había visto, y lo llevo a gerencia en un lenguaje que se puede accionar.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="mailto:jordansteven9727@hotmail.com">Escribirme →</a>
+        <a class="btn btn-ghost" href="https://github.com/jsescobar2707" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-ghost" href="https://linkedin.com/in/jordan-escobar-4701021aa" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-ghost" href="CV_Jordan_Escobar.pdf" target="_blank" rel="noopener">Descargar CV</a>
+      </div>
+
+      <div class="scoreboard reveal">
+        <div class="stat">
+          <div class="stat-value">3+</div>
+          <div class="stat-label">Años de experiencia</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">90%+</div>
+          <div class="stat-label">SLA sostenido en soporte</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">5</div>
+          <div class="stat-label">Proyectos en portafolio</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">2,350</div>
+          <div class="stat-label">Registros modelados (BI)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head"><span class="section-num">01</span><h2>Perfil</h2></div>
+      <div class="about-grid">
+        <div class="reveal">
+          <p>Llevo más de <strong>3 años</strong> trabajando en entornos operativos de alta demanda, donde aprendí que un dato sin estructura es solo ruido. Mi trabajo empieza con SQL Server, PostgreSQL y MySQL para extraer y modelar, y termina en <strong>Power BI</strong>, donde el dashboard tiene que responder una pregunta de negocio antes de que alguien la haga en voz alta.</p>
+          <p>En Indigital Solutions lideré un equipo de 4 analistas y diseñé el sistema de reporting que <strong>detectó un patrón de cobros mal facturados</strong> invisible hasta ese momento — el tipo de hallazgo que solo aparece cuando los datos están limpios y bien modelados.</p>
+          <p>Hoy sumo <strong>Python, FastAPI y n8n</strong> a ese stack para automatizar lo que antes era manual, y estoy avanzando en la ruta de certificación <strong>Microsoft Azure Data (DP-900 → PL-300 → DP-600)</strong> mientras termino mi Bachiller en Ingeniería de Sistemas (UNAC).</p>
+        </div>
+        <div class="facts reveal">
+          <div class="fact"><span class="fact-k">UBICACIÓN</span><span class="fact-v">Lima, Perú</span></div>
+          <div class="fact"><span class="fact-k">ROL ACTUAL</span><span class="fact-v">Analista de Datos / BI</span></div>
+          <div class="fact"><span class="fact-k">STACK PRINCIPAL</span><span class="fact-v">SQL Server · Power BI · Python</span></div>
+          <div class="fact"><span class="fact-k">FORMACIÓN</span><span class="fact-v">Ing. Sistemas — UNAC</span></div>
+          <div class="fact"><span class="fact-k">IDIOMAS</span><span class="fact-v">Español (nativo) · Inglés (B1)</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head"><span class="section-num">02</span><h2>Experiencia</h2></div>
+      <div class="timeline reveal">
+        <div class="role">
+          <div class="role-period">Nov 2024 — Dic 2025</div>
+          <div>
+            <h3 class="role-title">Supervisor SOC / Analista de Datos</h3>
+            <p class="role-org">Indigital Solutions</p>
+            <ul>
+              <li>Lideré un equipo de 4 analistas, implementando seguimiento de KPIs individuales y colectivos.</li>
+              <li>Diseñé un dashboard en Power BI (modelado + DAX) usado por el equipo y por gerencia para el análisis macro del área.</li>
+              <li>Detecté un patrón de cobros mal facturados mediante limpieza y depuración de datos previamente inconsistentes.</li>
+              <li>Sostuve más del 90% de atenciones resueltas dentro de los 3 días, pese al incremento de demanda por expansión del servicio.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="role">
+          <div class="role-period">Abr 2023 — Oct 2024</div>
+          <div>
+            <h3 class="role-title">Analista SOC</h3>
+            <p class="role-org">Indigital Solutions</p>
+            <ul>
+              <li>Extraje y analicé datos operativos desde PostgreSQL, MySQL y Cassandra para reducir tiempos de respuesta.</li>
+              <li>Sostuve métricas individuales incluso con equipo reducido a 2 analistas por alta rotación de personal.</li>
+              <li>Brindé soporte a sistemas productivos sobre AWS (S3, DynamoDB, EC2, Route 53).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="role">
+          <div class="role-period">Dic 2021 — Sep 2022</div>
+          <div>
+            <h3 class="role-title">Auxiliar de Sistemas</h3>
+            <p class="role-org">Zonacel / South Sourcing SAC</p>
+            <ul>
+              <li>Administré bases de datos en SQL Server y elaboré reportes de control operativo.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head"><span class="section-num">03</span><h2>Proyectos</h2></div>
+      <div class="projects-grid">
+
+        <div class="card featured reveal">
+          <div class="card-tag">Proyecto destacado</div>
+          <h3>Análisis de Ventas Multisucursal</h3>
+          <p>Modelo de datos con 4 tablas relacionadas (Sucursales, Vendedores, Clientes, Productos) y una tabla de hechos de 2,350 tickets (2021-2023). Medidas DAX de time intelligence (SAMEPERIODLASTYEAR) para comparativas interanuales. El análisis reveló que la rotación de vendedores impacta directamente las ventas por falta de seguimiento a cartera, y que los clientes de nivel "Plata" concentran los mayores picos por recibir mayores descuentos.</p>
+          <div class="card-stack">
+            <span class="chip">Power BI</span>
+            <span class="chip">DAX</span>
+            <span class="chip">Power Query</span>
+          </div>
+          <a class="card-link" href="https://github.com/jsescobar2707/powerbi-tecnomax-sales-dashboard" target="_blank" rel="noopener">Ver repositorio <span class="arrow">→</span></a>
+        </div>
+
+        <div class="card reveal">
+          <div class="card-tag">Ciencia de datos</div>
+          <h3>xG / Poisson Football Analytics</h3>
+          <p>Modelo estadístico de predicción de resultados de fútbol basado en Expected Goals (xG) y distribución de Poisson sobre datos históricos de partidos.</p>
+          <div class="card-stack">
+            <span class="chip">Python</span>
+            <span class="chip">Estadística</span>
+          </div>
+          <a class="card-link" href="https://github.com/jsescobar2707" target="_blank" rel="noopener">Ver en GitHub <span class="arrow">→</span></a>
+        </div>
+
+        <div class="card reveal">
+          <div class="card-tag">Bases de datos</div>
+          <h3>TiendaLatam</h3>
+          <p>Base de datos relacional para práctica avanzada de SQL Server: stored procedures con TRY/CATCH, triggers, window functions e indexación optimizada.</p>
+          <div class="card-stack">
+            <span class="chip">SQL Server</span>
+            <span class="chip">T-SQL</span>
+          </div>
+          <a class="card-link" href="https://github.com/jsescobar2707" target="_blank" rel="noopener">Ver en GitHub <span class="arrow">→</span></a>
+        </div>
+
+        <div class="card reveal">
+          <div class="card-tag">Automatización + IA</div>
+          <h3>Clasificador Inteligente de Leads</h3>
+          <p>Flujo de automatización con n8n que clasifica leads y ejecuta análisis de sentimiento con Google Gemini, enrutando resultados vía Slack, Gmail y Sheets.</p>
+          <div class="card-stack">
+            <span class="chip">n8n</span>
+            <span class="chip">Gemini API</span>
+          </div>
+          <a class="card-link" href="https://github.com/jsescobar2707" target="_blank" rel="noopener">Ver en GitHub <span class="arrow">→</span></a>
+        </div>
+
+        <div class="card reveal">
+          <div class="card-tag">Backend</div>
+          <h3>API REST con FastAPI</h3>
+          <p>Implementación de una API con múltiples endpoints, aplicando buenas prácticas de estructura de proyecto y control de versiones con Git.</p>
+          <div class="card-stack">
+            <span class="chip">Python</span>
+            <span class="chip">FastAPI</span>
+          </div>
+          <a class="card-link" href="https://github.com/jsescobar2707" target="_blank" rel="noopener">Ver en GitHub <span class="arrow">→</span></a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head"><span class="section-num">04</span><h2>Stack técnico</h2></div>
+      <div class="skills-grid reveal">
+        <div class="skill-group">
+          <h4>Bases de datos</h4>
+          <div class="skill-tags">
+            <span>SQL Server</span><span>PostgreSQL</span><span>MySQL</span><span>Cassandra</span><span>DynamoDB</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h4>Business Intelligence</h4>
+          <div class="skill-tags">
+            <span>Power BI</span><span>DAX</span><span>Power Pivot</span><span>Modelado de datos</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h4>Desarrollo y automatización</h4>
+          <div class="skill-tags">
+            <span>Python</span><span>FastAPI</span><span>n8n</span><span>Pandas</span><span>Power Automate</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h4>Cloud e infraestructura</h4>
+          <div class="skill-tags">
+            <span>AWS</span><span>Microsoft Azure</span><span>Git / GitHub</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certs">
+    <div class="wrap">
+      <div class="section-head"><span class="section-num">05</span><h2>Formación y certificaciones</h2></div>
+      <div class="cert-cols reveal">
+        <div class="cert-col done">
+          <h4>Completadas</h4>
+          <ul>
+            <li>Gestión de BD con SQL Server — Platzi</li>
+            <li>Python: Cero a Experto (+114h) — Udemy</li>
+            <li>Power BI — Platzi</li>
+            <li>Excel Avanzado — Platzi</li>
+            <li>Git y GitHub — Platzi</li>
+            <li>Automatizaciones con n8n — Platzi</li>
+          </ul>
+        </div>
+        <div class="cert-col progress">
+          <h4>En curso — PIT 10 (OTI UNI)</h4>
+          <ul>
+            <li>Cloud Computing</li>
+            <li>Data Science / EDA</li>
+            <li>CCNA (Redes)</li>
+            <li>Linux</li>
+            <li>Power Automate</li>
+            <li>Python Intermedio</li>
+          </ul>
+        </div>
+        <div class="cert-col roadmap">
+          <h4>Roadmap Azure Data</h4>
+          <ul>
+            <li>DP-900 — Azure Data Fundamentals</li>
+            <li>PL-300 — Power BI Data Analyst</li>
+            <li>DP-600 — Fabric Analytics Engineer</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="contact-panel reveal">
+        <h2>Hablemos de datos.</h2>
+        <p>Estoy buscando activamente nuevas oportunidades como Analista de Datos o BI en Lima. Si un dashboard roto, una duda de modelado o una vacante abierta te trajeron hasta aquí, escríbeme.</p>
+        <div class="contact-links">
+          <a class="btn btn-primary" href="mailto:jordansteven9727@hotmail.com">jordansteven9727@hotmail.com</a>
+          <a class="btn btn-ghost" href="https://linkedin.com/in/jordan-escobar-4701021aa" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn-ghost" href="https://github.com/jsescobar2707" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Diseñado y construido por Jordan Escobar · Lima, Perú
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
