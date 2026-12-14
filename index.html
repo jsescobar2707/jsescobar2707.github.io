@@ -10,7 +10,10 @@
 <meta property="og:url" content="https://jsescobar2707.github.io/">
 <meta property="og:title" content="Jordan Escobar — Analista de Datos">
 <meta property="og:description" content="SQL Server, Power BI y automatización. Portafolio con proyectos de datos de punta a punta.">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://jsescobar2707.github.io/img/og-portafolio.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B0E13'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='28' font-weight='700' text-anchor='middle' fill='%232DD9C4'%3EJE%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -356,6 +359,37 @@
   }
   .card.featured .card-tag{ color:var(--teal); }
 
+  /* Imagen de proyecto */
+  .card-img{
+    display:block;
+    margin:-8px -8px 18px;
+    border-radius:7px;
+    border:1px solid var(--line);
+    overflow:hidden;
+    aspect-ratio:16 / 9;
+    background:var(--bg);
+  }
+  .card-img img{
+    width:100%; height:100%;
+    object-fit:cover; object-position:top left;
+    display:block;
+    transition:transform .35s ease;
+  }
+  .card-img.contain img{ object-fit:contain; object-position:center; }
+  .card:hover .card-img img{ transform:scale(1.02); }
+  .card.featured.has-img{
+    display:grid;
+    grid-template-columns:1.15fr 1fr;
+    gap:28px;
+    align-items:start;
+  }
+  .card.featured.has-img .card-img{ margin:0; }
+  .card-body{ display:flex; flex-direction:column; height:100%; }
+  @media (max-width:760px){
+    .card.featured.has-img{ grid-template-columns:1fr; gap:0; }
+    .card.featured.has-img .card-img{ margin:-8px -8px 18px; }
+  }
+
   /* ---------- SKILLS ---------- */
   .skills-grid{
     display:grid;
@@ -596,21 +630,29 @@
       <div class="section-head"><span class="section-num">03</span><h2>Proyectos</h2></div>
       <div class="projects-grid">
 
-        <div class="card featured reveal">
-          <div class="card-tag">Proyecto destacado · Ingeniería de datos</div>
-          <h3>Pipeline de Mortalidad en el Perú</h3>
-          <p>Pipeline de punta a punta que extrae más de 1.1 millones de defunciones (SINADEF, MINSA) vía API de datos abiertos y la población del INEI, y calcula tasas por 100 mil hab. por departamento, año y sexo (2017-2023). Recuperé 10,099 defunciones de Callao 2020 sin departamento asignado, lo que corrigió la tasa nacional 2020 de 661.3 a 692.3, y documenté un subregistro no corregible en la fuente. Modelo estrella en PostgreSQL y dashboard de 3 páginas en Power BI con medidas validadas contra SQL.</p>
-          <div class="card-stack">
-            <span class="chip">Python</span>
-            <span class="chip">PostgreSQL</span>
-            <span class="chip">Power BI</span>
-            <span class="chip">DAX</span>
-            <span class="chip">Calidad de datos</span>
+        <div class="card featured has-img reveal">
+          <a class="card-img" href="https://github.com/jsescobar2707/mortalidad-peru-pipeline" target="_blank" rel="noopener" aria-label="Dashboard de Power BI: tasa de mortalidad por departamento y matriz departamento-año">
+            <img src="img/mortalidad-dashboard.jpg" alt="Dashboard de Power BI: tasa de mortalidad por departamento y matriz departamento-año" loading="lazy" width="1600" height="900">
+          </a>
+          <div class="card-body">
+            <div class="card-tag">Proyecto destacado · Ingeniería de datos</div>
+            <h3>Pipeline de Mortalidad en el Perú</h3>
+            <p>Pipeline de punta a punta que extrae más de 1.1 millones de defunciones (SINADEF, MINSA) vía API de datos abiertos y la población del INEI, y calcula tasas por 100 mil hab. por departamento, año y sexo (2017-2023). Recuperé 10,099 defunciones de Callao 2020 sin departamento asignado, lo que corrigió la tasa nacional 2020 de 661.3 a 692.3, y documenté un subregistro no corregible en la fuente. Modelo estrella en PostgreSQL y dashboard de 3 páginas en Power BI con medidas validadas contra SQL.</p>
+            <div class="card-stack">
+              <span class="chip">Python</span>
+              <span class="chip">PostgreSQL</span>
+              <span class="chip">Power BI</span>
+              <span class="chip">DAX</span>
+              <span class="chip">Calidad de datos</span>
+            </div>
+            <a class="card-link" href="https://github.com/jsescobar2707/mortalidad-peru-pipeline" target="_blank" rel="noopener">Ver en GitHub <span class="arrow">→</span></a>
           </div>
-          <a class="card-link" href="https://github.com/jsescobar2707/mortalidad-peru-pipeline" target="_blank" rel="noopener">Ver en GitHub <span class="arrow">→</span></a>
         </div>
 
         <div class="card reveal">
+          <a class="card-img contain" href="https://github.com/jsescobar2707/tiendalatam-sqlserver" target="_blank" rel="noopener" aria-label="Diagrama entidad-relación de la base de datos TiendaLatam">
+            <img src="img/tiendalatam-modelo.jpg" alt="Diagrama entidad-relación de la base de datos TiendaLatam" loading="lazy" width="1600" height="900">
+          </a>
           <div class="card-tag">Bases de datos</div>
           <h3>TiendaLatam</h3>
           <p>Base de datos de ventas de 13 tablas para una tienda con 20 sucursales en 12 países de Latinoamérica, con carga reproducible desde CSV. Detecté y corregí IDs desplazados que dejaban 89 líneas de venta sin producto. Incluye stored procedures transaccionales, triggers de auditoría, vista indexada y seguridad por roles.</p>
@@ -623,18 +665,9 @@
         </div>
 
         <div class="card reveal">
-          <div class="card-tag">Business Intelligence</div>
-          <h3>Análisis de Ventas Multisucursal</h3>
-          <p>Modelo de datos con 4 dimensiones (Sucursales, Vendedores, Clientes, Productos) y una tabla de hechos de 2,350 tickets (2021-2023), con limpieza en Power Query y medidas DAX de time intelligence. El análisis reveló que la rotación de vendedores afecta las ventas por falta de seguimiento a la cartera, y que los clientes nivel "Plata" concentran los mayores picos por recibir mayores descuentos.</p>
-          <div class="card-stack">
-            <span class="chip">Power BI</span>
-            <span class="chip">DAX</span>
-            <span class="chip">Power Query</span>
-          </div>
-          <a class="card-link" href="https://github.com/jsescobar2707/powerbi-tecnomax-sales-dashboard" target="_blank" rel="noopener">Ver en GitHub <span class="arrow">→</span></a>
-        </div>
-
-        <div class="card reveal">
+          <a class="card-img contain" href="https://github.com/jsescobar2707/world-cup-2026-poisson-analytics" target="_blank" rel="noopener" aria-label="Probabilidades del modelo de Poisson frente al resultado real en las eliminatorias del Mundial 2026">
+            <img src="img/worldcup-predicciones.jpg" alt="Probabilidades del modelo de Poisson frente al resultado real en las eliminatorias del Mundial 2026" loading="lazy" width="1600" height="900">
+          </a>
           <div class="card-tag">Ciencia de datos</div>
           <h3>World Cup 2026 — Poisson Football Analytics</h3>
           <p>Modelo estadístico basado en la distribución de Poisson que estima goles esperados (λ) y probabilidades de victoria, empate y derrota. Procesé datos históricos de selecciones con filtros temporales para evitar data leakage y evalué las predicciones frente a los resultados reales de cuartos de final, semifinales y final del Mundial 2026.</p>
@@ -645,6 +678,18 @@
             <span class="chip">Estadística</span>
           </div>
           <a class="card-link" href="https://github.com/jsescobar2707/world-cup-2026-poisson-analytics" target="_blank" rel="noopener">Ver en GitHub <span class="arrow">→</span></a>
+        </div>
+
+        <div class="card reveal">
+          <div class="card-tag">Business Intelligence</div>
+          <h3>Análisis de Ventas Multisucursal</h3>
+          <p>Modelo de datos con 4 dimensiones (Sucursales, Vendedores, Clientes, Productos) y una tabla de hechos de 2,350 tickets (2021-2023), con limpieza en Power Query y medidas DAX de time intelligence. El análisis reveló que la rotación de vendedores afecta las ventas por falta de seguimiento a la cartera, y que los clientes nivel "Plata" concentran los mayores picos por recibir mayores descuentos.</p>
+          <div class="card-stack">
+            <span class="chip">Power BI</span>
+            <span class="chip">DAX</span>
+            <span class="chip">Power Query</span>
+          </div>
+          <a class="card-link" href="https://github.com/jsescobar2707/powerbi-tecnomax-sales-dashboard" target="_blank" rel="noopener">Ver en GitHub <span class="arrow">→</span></a>
         </div>
 
         <div class="card reveal">
