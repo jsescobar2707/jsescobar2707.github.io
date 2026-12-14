@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Jordan Escobar — Analista de Datos</title>
 <meta name="description" content="Jordan Escobar · Analista de Datos especializado en SQL Server, Power BI y automatización de datos.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PE">
+<meta property="og:url" content="https://jsescobar2707.github.io/">
+<meta property="og:title" content="Jordan Escobar — Analista de Datos">
+<meta property="og:description" content="SQL Server, Power BI y automatización. Portafolio con proyectos de datos de punta a punta.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B0E13'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='28' font-weight='700' text-anchor='middle' fill='%232DD9C4'%3EJE%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -80,10 +87,25 @@
     transition:color .2s ease;
   }
   .nav-links a:hover{ color:var(--teal); }
-  .nav-toggle{ display:none; }
+  .nav-toggle{
+    display:none;
+    background:none; border:1px solid var(--line); border-radius:6px;
+    color:var(--text); font-family:var(--mono); font-size:12px;
+    padding:6px 10px; cursor:pointer;
+  }
+  .nav-toggle:hover{ border-color:var(--teal); color:var(--teal); }
 
   @media (max-width:640px){
-    .nav-links{ display:none; }
+    .nav-toggle{ display:inline-block; }
+    .nav-links{
+      display:none;
+      position:absolute; top:100%; left:0; right:0;
+      flex-direction:column; gap:0;
+      background:var(--bg); border-bottom:1px solid var(--line);
+      padding:8px 28px 16px;
+    }
+    .nav-links.open{ display:flex; }
+    .nav-links a{ display:block; padding:10px 0; font-size:14px; }
   }
 
   /* ---------- HERO ---------- */
@@ -431,7 +453,8 @@
 <header class="nav">
   <div class="nav-inner">
     <a href="#top" class="nav-mark">jordan<span>@</span>escobar</a>
-    <ul class="nav-links">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menú">menú</button>
+    <ul class="nav-links" id="nav-links">
       <li><a href="#about">perfil</a></li>
       <li><a href="#experience">experiencia</a></li>
       <li><a href="#projects">proyectos</a></li>
@@ -471,8 +494,8 @@
           <div class="stat-label">Proyectos en portafolio</div>
         </div>
         <div class="stat">
-          <div class="stat-value">2,350</div>
-          <div class="stat-label">Registros modelados (BI)</div>
+          <div class="stat-value">1.1M</div>
+          <div class="stat-label">Registros procesados (pipeline)</div>
         </div>
       </div>
     </div>
@@ -486,14 +509,14 @@
         <div class="reveal">
           <p>Llevo más de <strong>3 años</strong> trabajando en entornos operativos de alta demanda, donde aprendí que un dato sin estructura es solo ruido. Mi trabajo empieza con SQL Server, PostgreSQL y MySQL para extraer y modelar, y termina en <strong>Power BI</strong>, donde el dashboard tiene que responder una pregunta de negocio antes de que alguien la haga en voz alta.</p>
           <p>En Indigital Solutions lideré un equipo de 4 analistas y diseñé el sistema de reporting que <strong>detectó un patrón de cobros mal facturados</strong> invisible hasta ese momento — el tipo de hallazgo que solo aparece cuando los datos están limpios y bien modelados.</p>
-          <p>Hoy sumo <strong>Python y n8n</strong> a ese stack para automatizar lo que antes era manual, y estoy avanzando en la ruta de certificación <strong>Microsoft Azure Data (DP-900 → PL-300 → DP-600)</strong> Bachiller en Ingeniería de Sistemas (UNAC).</p>
+          <p>Hoy sumo <strong>Python y n8n</strong> a ese stack para automatizar lo que antes era manual, y estoy avanzando en la ruta de certificación <strong>Microsoft Azure Data (DP-900 → PL-300 → DP-600)</strong>. Soy Bachiller en Ingeniería de Sistemas por la UNAC.</p>
         </div>  
         <div class="facts reveal">
           <div class="fact"><span class="fact-k">UBICACIÓN</span><span class="fact-v">Lima, Perú</span></div>
-          <div class="fact"><span class="fact-k">ROL ACTUAL</span><span class="fact-v">Analista de Datos / BI</span></div>
+          <div class="fact"><span class="fact-k">ROL OBJETIVO</span><span class="fact-v">Analista de Datos / BI</span></div>
           <div class="fact"><span class="fact-k">STACK PRINCIPAL</span><span class="fact-v">SQL Server · Power BI · Python</span></div>
           <div class="fact"><span class="fact-k">FORMACIÓN</span><span class="fact-v">Ing. Sistemas — UNAC</span></div>
-          <div class="fact"><span class="fact-k">IDIOMAS</span><span class="fact-v">Español (nativo) · Inglés (B1)</span></div>
+          <div class="fact"><span class="fact-k">IDIOMAS</span><span class="fact-v">Español (nativo) · Inglés: Básico (A2), en curso hacia B1</span></div>
         </div>
       </div>
     </div>
@@ -505,15 +528,28 @@
       <div class="section-head"><span class="section-num">02</span><h2>Experiencia</h2></div>
       <div class="timeline reveal">
         <div class="role">
+          <div class="role-period">Ene 2026 — Abr 2026</div>
+          <div>
+            <h3 class="role-title">Desarrollo de Portafolio Técnico y Certificaciones</h3>
+            <p class="role-org">Formación independiente</p>
+            <ul>
+              <li>Completé certificaciones en SQL Server, Power BI, Excel Avanzado y Git/GitHub (Platzi), y el programa "Python: Cero a Experto" (+114 h, Udemy).</li>
+              <li>Construí un portafolio técnico en GitHub con proyectos de punta a punta: dashboard de ventas en Power BI, modelo predictivo en Python, base de datos avanzada en SQL Server y automatizaciones con n8n.</li>
+              <li>Diseñé y desplegué este sitio como carta de presentación técnica verificable.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="role">
           <div class="role-period">Nov 2024 — Dic 2025</div>
           <div>
             <h3 class="role-title">Supervisor SOC / Analista de Datos</h3>
             <p class="role-org">Indigital Solutions</p>
             <ul>
-              <li>Lideré un equipo de 4 analistas, implementando seguimiento de KPIs individuales y colectivos.</li>
-              <li>Diseñé un dashboard en Power BI (modelado + DAX) usado por el equipo y por gerencia para el análisis macro del área.</li>
-              <li>Detecté un patrón de cobros mal facturados mediante limpieza y depuración de datos previamente inconsistentes.</li>
-              <li>Sostuve más del 90% de atenciones resueltas dentro de los 3 días, pese al incremento de demanda por expansión del servicio.</li>
+              <li>Lideré un equipo de 4 analistas de soporte e implementé KPIs individuales y colectivos que mejoraron la visibilidad del desempeño del área.</li>
+              <li>Diseñé un dashboard en Power BI (modelado + DAX) para el seguimiento de ~120 tickets al mes, usado por 10 personas entre equipo y gerencia.</li>
+              <li>Automaticé la elaboración de reportes operativos y ahorré ~3 horas diarias de trabajo manual.</li>
+              <li>Detecté, con limpieza de datos y un dashboard estructurado, un patrón de cobros mal facturados (S/ 200 mensuales durante 2 años), identifiqué su origen y evité que se repitiera.</li>
+              <li>Sostuve más del 90% de atenciones resueltas dentro de los 3 días, pese al aumento de demanda por la expansión del servicio.</li>
             </ul>
           </div>
         </div>
@@ -523,8 +559,9 @@
             <h3 class="role-title">Analista SOC</h3>
             <p class="role-org">Indigital Solutions</p>
             <ul>
-              <li>Extraje y analicé datos operativos desde PostgreSQL, MySQL y Cassandra para reducir tiempos de respuesta.</li>
-              <li>Sostuve métricas individuales incluso con equipo reducido a 2 analistas por alta rotación de personal.</li>
+              <li>Extraje, validé y analicé datos operativos desde PostgreSQL, MySQL y Cassandra para identificar incidentes recurrentes y reducir tiempos de respuesta.</li>
+              <li>Desarrollé reportes operativos con SQL para apoyar decisiones basadas en análisis histórico.</li>
+              <li>Sostuve mis métricas individuales incluso con el equipo reducido a 2 analistas por alta rotación.</li>
               <li>Brindé soporte a sistemas productivos sobre AWS (S3, DynamoDB, EC2, Route 53).</li>
             </ul>
           </div>
@@ -539,6 +576,16 @@
             </ul>
           </div>
         </div>
+        <div class="role">
+          <div class="role-period">Sep 2021 — Oct 2021</div>
+          <div>
+            <h3 class="role-title">Operador Informático</h3>
+            <p class="role-org">INEI</p>
+            <ul>
+              <li>Validé y organicé datos operativos en procesos de evaluación institucional.</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -550,26 +597,17 @@
       <div class="projects-grid">
 
         <div class="card featured reveal">
-          <div class="card-tag">Proyecto destacado</div>
-          <h3>Análisis de Ventas Multisucursal</h3>
-          <p>Modelo de datos con 4 tablas relacionadas (Sucursales, Vendedores, Clientes, Productos) y una tabla de hechos de 2,350 tickets (2021-2023). Medidas DAX de time intelligence (SAMEPERIODLASTYEAR) para comparativas interanuales. El análisis reveló que la rotación de vendedores impacta directamente las ventas por falta de seguimiento a cartera, y que los clientes de nivel "Plata" concentran los mayores picos por recibir mayores descuentos.</p>
-          <div class="card-stack">
-            <span class="chip">Power BI</span>
-            <span class="chip">DAX</span>
-            <span class="chip">Power Query</span>
-          </div>
-          <a class="card-link" href="https://github.com/jsescobar2707/powerbi-tecnomax-sales-dashboard" target="_blank" rel="noopener">Ver repositorio <span class="arrow">→</span></a>
-        </div>
-
-        <div class="card reveal">
-          <div class="card-tag">Ciencia de datos</div>
-          <h3>xG / Poisson Football Analytics</h3>
-          <p>Modelo estadístico de predicción de resultados de fútbol basado en Expected Goals (xG) y distribución de Poisson sobre datos históricos de partidos.</p>
+          <div class="card-tag">Proyecto destacado · Ingeniería de datos</div>
+          <h3>Pipeline de Mortalidad en el Perú</h3>
+          <p>Pipeline de punta a punta que extrae más de 1.1 millones de defunciones (SINADEF, MINSA) vía API de datos abiertos y la población del INEI, y calcula tasas por 100 mil hab. por departamento, año y sexo (2017-2023). Recuperé 10,099 defunciones de Callao 2020 sin departamento asignado, lo que corrigió la tasa nacional 2020 de 661.3 a 692.3, y documenté un subregistro no corregible en la fuente. Modelo estrella en PostgreSQL y dashboard de 3 páginas en Power BI con medidas validadas contra SQL.</p>
           <div class="card-stack">
             <span class="chip">Python</span>
-            <span class="chip">Estadística</span>
+            <span class="chip">PostgreSQL</span>
+            <span class="chip">Power BI</span>
+            <span class="chip">DAX</span>
+            <span class="chip">Calidad de datos</span>
           </div>
-          <a class="card-link" href="https://github.com/jsescobar2707/world-cup-2026-poisson-analytics" target="_blank" rel="noopener">Ver en GitHub <span class="arrow">→</span></a>
+          <a class="card-link" href="https://github.com/jsescobar2707/mortalidad-peru-pipeline" target="_blank" rel="noopener">Ver en GitHub <span class="arrow">→</span></a>
         </div>
 
         <div class="card reveal">
@@ -585,6 +623,31 @@
         </div>
 
         <div class="card reveal">
+          <div class="card-tag">Business Intelligence</div>
+          <h3>Análisis de Ventas Multisucursal</h3>
+          <p>Modelo de datos con 4 dimensiones (Sucursales, Vendedores, Clientes, Productos) y una tabla de hechos de 2,350 tickets (2021-2023), con limpieza en Power Query y medidas DAX de time intelligence. El análisis reveló que la rotación de vendedores afecta las ventas por falta de seguimiento a la cartera, y que los clientes nivel "Plata" concentran los mayores picos por recibir mayores descuentos.</p>
+          <div class="card-stack">
+            <span class="chip">Power BI</span>
+            <span class="chip">DAX</span>
+            <span class="chip">Power Query</span>
+          </div>
+          <a class="card-link" href="https://github.com/jsescobar2707/powerbi-tecnomax-sales-dashboard" target="_blank" rel="noopener">Ver en GitHub <span class="arrow">→</span></a>
+        </div>
+
+        <div class="card reveal">
+          <div class="card-tag">Ciencia de datos</div>
+          <h3>World Cup 2026 — Poisson Football Analytics</h3>
+          <p>Modelo estadístico basado en la distribución de Poisson que estima goles esperados (λ) y probabilidades de victoria, empate y derrota. Procesé datos históricos de selecciones con filtros temporales para evitar data leakage y evalué las predicciones frente a los resultados reales de cuartos de final, semifinales y final del Mundial 2026.</p>
+          <div class="card-stack">
+            <span class="chip">Python</span>
+            <span class="chip">pandas</span>
+            <span class="chip">NumPy</span>
+            <span class="chip">Estadística</span>
+          </div>
+          <a class="card-link" href="https://github.com/jsescobar2707/world-cup-2026-poisson-analytics" target="_blank" rel="noopener">Ver en GitHub <span class="arrow">→</span></a>
+        </div>
+
+        <div class="card reveal">
           <div class="card-tag">Automatización + IA</div>
           <h3>Clasificador Inteligente de Leads</h3>
           <p>Flujo de automatización con n8n que clasifica leads y ejecuta análisis de sentimiento con Google Gemini, enrutando resultados vía Slack, Gmail y Sheets.</p>
@@ -593,19 +656,6 @@
             <span class="chip">Gemini API</span>
           </div>
           <a class="card-link" href="https://github.com/jsescobar2707" target="_blank" rel="noopener">Ver en GitHub <span class="arrow">→</span></a>
-        </div>
-
-        <div class="card reveal">
-          <div class="card-tag">Ingeniería de datos</div>
-          <h3>Pipeline de Mortalidad en el Perú</h3>
-          <p>Pipeline de punta a punta que cruza 1.1 millones de defunciones del MINSA con la población del INEI para calcular tasas por 100 mil hab. Incluye validación de calidad de datos: recuperó 10,099 registros de Callao 2020 y documentó subregistro en la fuente.</p>
-          <div class="card-stack">
-            <span class="chip">Python</span>
-            <span class="chip">PostgreSQL</span>
-            <span class="chip">Power BI</span>
-            <span class="chip">DAX</span>
-          </div>
-          <a class="card-link" href="https://github.com/jsescobar2707/mortalidad-peru-pipeline" target="_blank" rel="noopener">Ver en GitHub <span class="arrow">→</span></a>
         </div>
 
       </div>
@@ -626,19 +676,19 @@
         <div class="skill-group">
           <h4>Business Intelligence</h4>
           <div class="skill-tags">
-            <span>Power BI</span><span>DAX</span><span>Power Pivot</span><span>Modelado de datos</span>
+            <span>Power BI</span><span>DAX</span><span>Power Query</span><span>Power Pivot</span><span>Modelado de datos</span>
           </div>
         </div>
         <div class="skill-group">
           <h4>Desarrollo y automatización</h4>
           <div class="skill-tags">
-            <span>Python</span><span>n8n</span><span>Pandas</span><span>Power Automate</span>
+            <span>Python</span><span>pandas</span><span>n8n</span><span>Excel avanzado / VBA</span><span>Power Automate (en curso)</span>
           </div>
         </div>
         <div class="skill-group">
           <h4>Cloud e infraestructura</h4>
           <div class="skill-tags">
-            <span>AWS</span><span>Microsoft Azure</span><span>Git / GitHub</span>
+            <span>AWS</span><span>Microsoft Azure (en certificación)</span><span>Git / GitHub</span>
           </div>
         </div>
       </div>
@@ -654,11 +704,12 @@
           <h4>Completadas</h4>
           <ul>
             <li>Gestión de BD con SQL Server — Platzi</li>
-            <li>Python: Cero a Experto (+114h) — Udemy</li>
+            <li>Python: Cero a Experto (+114 h) — Udemy</li>
             <li>Power BI — Platzi</li>
             <li>Excel Avanzado — Platzi</li>
             <li>Git y GitHub — Platzi</li>
             <li>Automatizaciones con n8n — Platzi</li>
+            <li>Inglés Básico A2 — certificación aprobada</li>
           </ul>
         </div>
         <div class="cert-col progress">
@@ -675,8 +726,8 @@
         <div class="cert-col roadmap">
           <h4>Roadmap Azure Data</h4>
           <ul>
-            <li>DP-900 — Azure Data Fundamentals</li>
-            <li>PL-300 — Power BI Data Analyst</li>
+            <li>DP-900 — Azure Data Fundamentals (en preparación)</li>
+            <li>PL-300 — Power BI Data Analyst (en preparación)</li>
             <li>DP-600 — Fabric Analytics Engineer</li>
           </ul>
         </div>
@@ -689,7 +740,7 @@
     <div class="wrap">
       <div class="contact-panel reveal">
         <h2>Hablemos de datos.</h2>
-        <p>Estoy buscando activamente nuevas oportunidades como Analista de Datos o BI en Lima. Si un dashboard roto, una duda de modelado o una vacante abierta te trajeron hasta aquí, escríbeme.</p>
+        <p>Estoy buscando activamente nuevas oportunidades como Analista de Datos o BI, en Lima o en remoto. Si un dashboard roto, una duda de modelado o una vacante abierta te trajeron hasta aquí, escríbeme.</p>
         <div class="contact-links">
           <a class="btn btn-primary" href="mailto:jordansteven9727@hotmail.com">jordansteven9727@hotmail.com</a>
           <a class="btn btn-ghost" href="https://linkedin.com/in/jordan-escobar-4701021aa" target="_blank" rel="noopener">LinkedIn</a>
@@ -716,6 +767,20 @@
     });
   }, { threshold: 0.15 });
   revealEls.forEach(el => io.observe(el));
+
+  // Menú en pantallas pequeñas
+  const navToggle = document.querySelector('.nav-toggle');
+  const navLinks = document.getElementById('nav-links');
+  navToggle.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open);
+    navToggle.textContent = open ? 'cerrar' : 'menú';
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+    navToggle.textContent = 'menú';
+  }));
 </script>
 
 </body>
